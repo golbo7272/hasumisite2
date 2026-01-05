@@ -1,0 +1,82 @@
+/* サイト全体の基本フォント（日本語対応のNoto Sans JP） */
+:root{
+    --primary-color: #1a1a1a;
+    --text-white: #f5f5f5;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400; /* 通常の太さ */
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+.hero {
+    height: 40vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* 画像設定 */
+    background-image: url('image/R.jpg');
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    background-blend-mode: overlay;
+}
+
+/* タイトルや見出しにアクセントとしてCaveatを使う */
+h1 {
+    font-family: "Caveat", cursive;
+    font-weight: 700; /* 太字にして強調 */
+    font-size: 4rem;
+}
+
+.container{
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.episode-card{
+    display: block;
+    background-color: #2d2d2d;
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.episode-card:hover{
+    transform: translateY(-5px);
+}
+
+.episode-title{
+    font-family: "Caveat", cursive;
+    font-size: 3rem;
+    color: #f5f5f5;
+    margin-bottom: 10px;
+}
+
+.episode-desc{
+    font-size:1rem;
+    color: #cccccc;
+}
+
+@media (max-width: 768px){
+    .container{
+        grid-template-columns: 1fr;
+    }
+}
